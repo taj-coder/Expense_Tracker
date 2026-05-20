@@ -1,0 +1,39 @@
+
+[
+    {
+        "amount": 500.0,
+        "category": "Movie",
+        "description": "movie out",
+        "date": "2026-04-24"
+    },
+    {
+        "amount": 6500.0,
+        "category": "Trip",
+        "description": "One day trip",
+        "date": "2026-04-18"
+    },
+    {
+        "amount": 1500.0,
+        "category": "Wonderala",
+        "description": "Ticket buying",
+        "date": "2026-05-09"
+    },
+    {
+        "amount": 65000.0,
+        "category": "Foregin Trip",
+        "description": "Newzeland Trip",
+        "date": "2027-06-18"
+    },
+    {
+        "amount": 450.0,
+        "category": "Festival",
+        "description": "Home decoartion & food items",
+        "date": "2027-02-15"
+    },
+    {
+        "amount": 460.0,
+        "category": "Festival",
+        "description": "Ramzan Shopping",
+        "date": "2027-02-11"
+    }
+]

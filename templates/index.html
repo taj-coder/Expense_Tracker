@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <!-- Link to your own CSS file -->
+     <link rel="stylesheet" href="/static/style.css">
+
+</head>
+<body>
+
+    <!-- 1. Header Area -->
+    <header>
+        <h1>Expense Tracker</h1>
+        <p>Total Spending: <strong>Rs.{{total|round(2)}}</strong></p>
+    </header>
+
+    <main>
+        <!-- 2. The Form (Left side logic) -->
+        <section id="add-expense">
+            <h2 style="text-align: center;">New Entry</h2>
+            <form action="/add" method="POST">
+                <input type="number" name="amount" placeholder="Amount" required>
+                <!-- step="0.01" - for decimal point -->
+                <input type="text" name="category" placeholder="Category" required>
+                <input type="text" name="description" placeholder="Description" required>
+                <input type="date" name="date" required>
+                <button type="submit">Add Expense</button>
+            </form>
+        </section>
+
+        <!-- 3. The Table (Right side logic) -->
+        <section id="history">
+            <h2 style="text-align: center;">Transaction History</h2>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in expenses %}
+                    <tr>
+                        <td>{{ e.description }}</td>
+                        <td>{{ e.category }}</td>
+                        <td>{{ e.date }}</td>
+                        <!-- <td>${{ "%.2f"|format(e.amount) }}</td> -->
+                        <td>Rs {{ e.amount | round(2) }}</td>
+                        <td>
+                            <!-- loop.index0 gives the Python list index -->
+                            <a href="/delete/{{ loop.index0 }}">Delete ❌ </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No expenses recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+</body>
+</html>

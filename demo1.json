@@ -1,0 +1,32 @@
+[
+    {
+        "amount": 200.0,
+        "category": "Food",
+        "description": "Lunch",
+        "date": "2026-05-12"
+    },
+    {
+        "amount": 2000.0,
+        "category": "Gold",
+        "description": "gold ring",
+        "date": "2026-05-18"
+    },
+    {
+        "amount": 50000.0,
+        "category": "loan",
+        "description": "emi payed",
+        "date": "2026-04-15"
+    },
+    {
+        "amount": 950.35,
+        "category": "Entertainment",
+        "description": "Trip",
+        "date": "2026-04-25"
+    },
+    {
+        "amount": 450.0,
+        "category": "Festival",
+        "description": "Ramzan food shopping",
+        "date": "2027-02-16"
+    }
+]

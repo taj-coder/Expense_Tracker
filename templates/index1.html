@@ -1,0 +1,103 @@
+<!-- to do list -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINI PRODUCTIVITY APP</title>
+    <style>
+        body{
+            font-family:'Times New Roman', Times, serif;
+            background: linear-gradient(to left,#ab8edf,#dd80ce);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container{
+            max-width: 500px;
+            margin: 120px auto;
+            background: rgba(0,0,0,0.3);
+            padding: 80px;
+            border-radius: 10px;
+        }
+        h1{ margin-bottom: 10px; }
+        input{ padding: 10px; width: 70%; border: none; border-radius: 5px; }
+        button{ padding:10px; border: none; border-radius: 5px; background: #00c9a7; color: white; cursor: pointer; }
+        ul{ list-style: none; padding: 0; }
+        li{ background: rgba(255,255,255,0.2); margin: 10px 0; padding:10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;}
+        .quote{ margin-top: 20px; font-style: italic; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>MINI APP</h1>
+    <h3>To-Do List</h3>
+    <input type="text" id="taskInput" placeholder="Enter the task">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+
+    <h3>Motivation</h3>
+    <button onclick="newQuote()">New Quote </button>
+    <p class="quote" id="quoteText">Click button for Quote</p>
+</div>
+
+<script>
+    // Fetch and display tasks from the Python server
+    async function loadTasks() {
+        const response = await fetch('/tasks');
+        const tasks = await response.json();
+        const list = document.getElementById("taskList");
+        list.innerHTML = "";
+        tasks.forEach(task => {
+            let li = document.createElement("li");
+            li.innerHTML = `<span>${task}</span> <button onclick="deleteTask('${task}')">X</button>`;
+            list.appendChild(li);
+        });
+    }
+
+    // Send a new task to the server
+    async function addTask(){
+        let input = document.getElementById("taskInput");
+        let task = input.value.trim();
+        if(task === "") return;
+
+        await fetch('/tasks', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({task: task})
+        });
+        
+        input.value = "";
+        loadTasks();
+    }
+
+    // Tell the server to delete a task
+    async function deleteTask(taskText){
+        await fetch('/tasks', {
+            method: 'DELETE',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({task: taskText})
+        });
+        loadTasks();
+    }
+
+    const quotes = [
+        "Push yourself,coz no one else will do it for you!",
+        "Success doesn't just find you. You have to go out in search of it.",
+        "Dream it. Wish it. Do it.",
+        "Stay consistent, stay focused.",
+        "Small steps every day lead to big results."
+    ];
+
+    function newQuote(){
+        let random = Math.floor(Math.random() * quotes.length);
+        document.getElementById("quoteText").innerText = quotes[random];
+    }
+
+    // Run on startup  
+    window.onload = loadTasks;
+</script>
+</body>
+</html>
